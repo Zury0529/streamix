@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="author" content="Zurisadai Gabriela Vidal Garcia">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            background: #9e9e9e9e;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+
+        .title_inicio {
+            text-align: center;
+            font-size: 100px;
+            font-family: "Lato", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .div_inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .ocultar {
+            display: none;
+        }
+
+        .me-2 {
+            width: 450px;
+        }
+
+        .container {
+            padding-top: 10px;
+        }
+
+        .carrito-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            text-decoration: auto;
+        }
+
+        .text-final {
+            float: inline-end;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="div_inicio" id="div_inicio" name="div_inicio">
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUydHMzbzg1bmg4czR2MmE3ZmYxOGs5enhiM2tjNGxpd2RvamdpZ3R3dSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/ZazwZjwnn9963thoNd/giphy.gif"
+            class="img_inicio">
+        <h1 class="title_inicio"> STREAMIX</h1>
+    </div>
+    <div class="div_menu ocultar">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#"><i class="fas fa-film"></i> STREAMIX</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    </ul>
+                    <form class="d-flex" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Buscar" aria-label="Search"
+                            id="buscador" name="buscador" />
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <div class="container div_container ocultar">
+        <div class="row" id="peliculas" name="peliculas">
+        </div>
+        <button type="button" class="btn btn-outline-success carrito-btn" id="btn_carrito" name="btn_carrito"
+            data-bs-toggle="modal" data-bs-target="#modalCarrito" onclick="listarCarrito()">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </button>
+    </div>
+    <!-- Modal Carrito-->
+    <div class="modal fade" id="modalCarrito" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Mi carrito</h5>
+                    <button type="button" class="btn btn-outline-success btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="listaCarrito" name="listaCarrito">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="btn_payment" name="btn_payment"
+                        onclick="payment()">Pagar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Alquilar-->
+    <div class="modal fade" id="modalAlquilar" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloPelicula" name="tituloPelicula">Alquilar Película</h5>
+                    <button type="button" class="btn btn-outline-success btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="form_alquiler" id="form_alquiler" name="form_alquiler">
+                        <div class="form-group row">
+                            <label for="inputPassword" class="col-sm-4 col-form-label">Tiempo</label>
+                            <div class="col-sm-8">
+                                <select class="form-control" id="sel_time" name="sel_time"
+                                    onchange="actualizaMonto(this)">
+                                    <option value="3">3 Horas</option>
+                                    <option value="5">5 Horas</option>
+                                    <option value="12">12 Horas</option>
+                                    <option value="24">24 Horas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="form-group row">
+                            <label for="inputPassword" class="col-sm-4 col-form-label">Calidad</label>
+                            <div class="col-sm-8">
+                                <select class="form-control">
+                                    <option>Estandar</option>
+                                    <option>HD</option>
+                                    <option>UHD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="form-group row">
+                            <label for="inputPassword" class="col-sm-4 col-form-label">Finaliza</label>
+                            <div class="col-sm-8">
+                                <input type="datetime-local" disabled class="form-control" id="fechaReserva"
+                                    name="fechaReserva" />
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <div class="form-group text-center row">
+                            <h4 id="totAlquiler" name="totAlquiler"></h4>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="alquilarPelicula()">Alquilar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Detalles-->
+    <div class="modal fade" id="modalDetalles" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloPelicula1" name="tituloPelicula1">Mi carrito</h5>
+                    <button type="button" class="btn btn-outline-success btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <iframe width="100%" height="315"
+                                src="https://player.vimeo.com/progressive_redirect/playback/1069025739/rendition/720p/file.mp4?loc=external&signature=5228e9b27a0a8a481be5e694143d350db4102f9b2d390efbee5d6e69c16aa277"
+                                title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <br>
+                        </div>
+                        <div class="col-md-12">
+                            <br>
+                            <h4>Sinopsis</h4>
+                        </div>
+                        <div class="col-md-12" id="div_sinopsis" name="div_sinopsis">
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        localStorage.removeItem("carrito");
+        let carrito = [];
+
+        inicioApp();
+
+        function inicioApp() {
+            setTimeout(function () {
+                document.getElementById('div_inicio').style.display = 'none';
+                let elementContainer = document.querySelector('.div_container')
+                elementContainer.classList.remove('ocultar');
+                let elementMenu = document.querySelector('.div_menu')
+                elementMenu.classList.remove('ocultar');
+                Swal.fire({
+                    title: 'Todas las peliculas a $350',
+                    showCancelButton: false,
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#2196f3'
+                });
+                getMovies();
+            }, 3000);
+        }
+
+        function getMovies() {
+            const API_KEY = "04d12bf5da2283eb6dc4152bd17cb6e1";
+            const URL = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=es-MX&page=1`;
+
+            fetch(URL)
+                .then(response => response.json())
+                .then(data => {
+                    let html = "";
+                    var i = 0;
+                    data.results.forEach(pelicula => {
+                        if (pelicula.overview != '') {
+                            html += `
+                            <div class="col-md-3 pelicula-card" data-titulo="${pelicula.title}">
+                                <div class="card" style="width: 18rem;">
+                                    <img  src="https://image.tmdb.org/t/p/w300${pelicula.poster_path}"
+                                        class="card-img-top" alt="...">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${pelicula.title}</h5>
+                                        <p class="card-text">${pelicula.overview}...... <button type="button" class="btn" data-overview="${pelicula.overview}" data-id="${pelicula.id}" data-nombre="${pelicula.title}"
+                                             href="#" onclick="verDetalles(this);" data-bs-toggle="modal"
+                                            data-bs-target="#modalDetalles">Ver más</button></p>
+                                        <button type="button" class="btn btn-primary" data-nombre="${pelicula.title}" onclick="alquilar(this);" data-bs-toggle="modal"
+                                            data-bs-target="#modalAlquilar"><i class="far fa-clock"></i> Alquilar</button>
+                                        <button type="button" class="btn btn-success" data-id="${pelicula.id}" data-nombre="${pelicula.title}" data-precio="350.00" 
+                                        onclick="comprar(this);"><i class="fas fa-dollar-sign"></i> Comprar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                            i++;
+                            if (i == 4) {
+                                html += `<div class="col-md-12"> <br><br></div>`;
+                                i = 0;
+                            }
+                        }
+                    });
+
+                    document.getElementById("peliculas").innerHTML = html;
+                })
+                .catch(err => console.error("Error:", err));
+        }
+
+        function verDetalles(btn) {
+            const nombre = btn.dataset.nombre;
+            const overview = btn.dataset.overview;
+            document.querySelector("#modalDetalles #tituloPelicula1").innerHTML = nombre;
+            document.querySelector("#modalDetalles #div_sinopsis").innerHTML = overview;
+        }
+
+        function comprar(btn) {
+            // Separamos el texto obtenido desde el btn comprar
+            let id = btn.dataset.id;
+            const nombre = btn.dataset.nombre;
+            const precio = btn.dataset.precio;
+
+            let carrito2 = carrito.some(item => item.id === id);
+
+            if (carrito2) {
+                id = id + carrito.length;
+            }
+
+            const peliculaArray = { id, nombre, precio };
+
+            // Lo añadimos al carrito
+            carrito.push(peliculaArray);
+            guardarCarrito();
+            actualizaDesingCarrito();
+
+            // Mandamos la notificación
+            Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: "Pelicula añadida",
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        function alquilar(btn) {
+            $('#form_alquiler').get(0).reset();
+            const nombre = btn.dataset.nombre;
+            document.querySelector("#modalAlquilar #tituloPelicula").innerHTML = 'Alquilar ' + nombre;
+            document.querySelector("#modalAlquilar #totAlquiler").innerHTML = 'Total a pagar $' + 40.00;
+            changeHours(3);
+        }
+
+        function changeHours(horasASumar) {
+            const inputFecha = document.getElementById('fechaReserva');
+            let hoy = new Date();
+            let fechaFutura = new Date(hoy.getTime());
+            fechaFutura.setHours(fechaFutura.getHours() + horasASumar);
+            function dosDigitos(num) {
+                return num.toString().padStart(2, '0');
+            }
+            let yyyy = fechaFutura.getFullYear();
+            let MM = dosDigitos(fechaFutura.getMonth() + 1);
+            let dd = dosDigitos(fechaFutura.getDate());
+            let hh = dosDigitos(fechaFutura.getHours());
+            let mm = dosDigitos(fechaFutura.getMinutes());
+
+            let formatoLocal = `${yyyy}-${MM}-${dd}T${hh}:${mm}`;
+            inputFecha.value = formatoLocal;
+        }
+
+        function guardarCarrito() {
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+        }
+
+        function eliminarDelCarrito(id) {
+            console.log(id.toString());
+            carrito = carrito.filter(item => item.id !== id.toString());
+            guardarCarrito();
+            listarCarrito();
+            const cantidad = carrito.length;
+            document.getElementById("btn_carrito").innerHTML = cantidad + ' <i class="fa-solid fa-cart-shopping"></i>';
+        }
+
+        function actualizaDesingCarrito() {
+            const cantidad = carrito.length;
+            document.getElementById("btn_carrito").innerHTML = cantidad + ' <i class="fa-solid fa-cart-shopping"></i>';
+        }
+
+        function listarCarrito() {
+            const cantidad = carrito.length;
+            const element = document.getElementById('btn_payment');
+            if (cantidad == 0) {
+                html = '<p>No hay ninguna película seleccionada</p>';
+                element.style.visibility = 'hidden';
+            }
+            else {
+                element.style.visibility = 'visible';
+                var html = '<ul class="list-group">';
+                carrito.forEach(item => {
+                    html = html + '<li class="list-group-item">' + item.nombre + '<div class="text-final">$'
+                        + item.precio + ' <button type="button" class="btn btn-outline-danger" onclick="eliminarDelCarrito(' + item.id + ');"><i class="fas fa-minus" style="color: #b82626;"></i></button></div></li>';
+                });
+                html = html + '</ul>';
+                html = html + '<br>';
+                var total = cantidad * 350
+                html = html + '<h3 style="text-align: center;">Total a pagar $' + total + '</h3>';
+            }
+
+            document.querySelector("#modalCarrito .modal-body").innerHTML = html;
+        }
+
+        function payment() {
+            carrito.length = 0;
+            document.getElementById("btn_carrito").innerHTML = ' <i class="fa-solid fa-cart-shopping"></i>';
+            document.querySelector('#modalCarrito .btn-close').click();
+
+            Swal.fire({
+                icon: "success",
+                title: "Compra realizada",
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        function alquilarPelicula() {
+            document.querySelector('#modalAlquilar .btn-close').click();
+
+            Swal.fire({
+                icon: "success",
+                title: "Película Alquilada",
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        $("#buscador").on("keyup", function () {
+            let texto = $(this).val().toLowerCase();
+
+            $(".pelicula-card").filter(function () {
+                $(this).toggle(
+                    $(this).data("titulo").toLowerCase().includes(texto)
+                );
+            });
+        });
+
+        function actualizaMonto(btn) {
+            const horas = Number(btn.value);
+            var costo = horas * 13.33;
+            document.querySelector("#modalAlquilar #totAlquiler").innerHTML = 'Total a pagar $' + Math.round(costo);
+            console.log(horas);
+            changeHours(horas)
+        }
+
+    </script>
+</body>
+</html>
